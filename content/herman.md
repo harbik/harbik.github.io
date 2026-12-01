@@ -31,6 +31,13 @@ price = "US $9.50"
 isbn = "979-8-952464-04-9"
 buy_url = "https://www.amazon.com/dp/B0HRJVS59R"
 
+# A Kindle ebook has no ISBN; `kindle = true` shows "Kindle edition" instead.
+[[extra.editions]]
+format = "Ebook"
+price = "US $6.50"
+kindle = true
+buy_url = "https://www.amazon.com/dp/B0HNF2K5PN"
+
 [[extra.details]]
 label = "Publisher"
 value = "Harbik Press"

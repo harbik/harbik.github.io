@@ -32,9 +32,9 @@
             <div class="book-edition">
                 <span class="edition-format">{{ edition.format }}</span>
                 <span class="edition-price">{{ edition.price }}</span>
-                <span class="edition-isbn">ISBN {{ edition.isbn }}</span>
+                <span class="edition-isbn">{% if edition.isbn %}ISBN {{ edition.isbn }}{% elif edition.kindle %}Kindle edition{% endif %}</span>
                 {% if edition.buy_url %}
-                <a class="buy-button" href="{{ edition.buy_url | safe }}">Buy {{ edition.format | lower }}</a>
+                <a class="buy-button" href="{{ edition.buy_url | safe }}"{% if edition.kindle %} data-kindle{% endif %}>Buy {{ edition.format | lower }}</a>
                 {% else %}
                 <button class="buy-button" type="button" disabled>Buy {{ edition.format | lower }}</button>
                 {% endif %}
@@ -80,7 +80,8 @@
 {#- Sends visitors to their own Amazon store. A buy_url is an amazon.com link,
     and the same product code works in the stores below. The browser's time zone
     tells where the visitor's computer is; everyone else keeps amazon.com.
-    List a store only after checking the book is listed there. -#}
+    List a store only after checking the book is listed there. Stores without
+    a Kindle store are in noKindle: Kindle links stay on amazon.com there. -#}
 <script>
 (function () {
     var zone;
@@ -108,10 +109,17 @@
         "America/Moncton": "www.amazon.ca",
         "America/St_Johns": "www.amazon.ca"
     };
+    var noKindle = {
+        "www.amazon.com.be": true,
+        "www.amazon.ie": true,
+        "www.amazon.se": true,
+        "www.amazon.pl": true
+    };
     var host = stores[zone] || (zone.indexOf("Australia/") === 0 ? "www.amazon.com.au" : null);
     if (!host) return;
     var links = document.querySelectorAll('a.buy-button[href^="https://www.amazon.com/"]');
     for (var i = 0; i < links.length; i++) {
+        if (noKindle[host] && links[i].hasAttribute("data-kindle")) continue;
         links[i].href = links[i].href.replace("https://www.amazon.com/", "https://" + host + "/");
     }
 })();

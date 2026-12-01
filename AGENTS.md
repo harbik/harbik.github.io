@@ -61,7 +61,9 @@ this site is referenced by its page (`{ page = "herman.md" }`); an external
 book gives its own `title`, `subtitle`, `cover`, `cover_alt` and `url`.
 
 A book page uses `template = "book.html"`. Each binding is an `[[extra.editions]]`
-entry with `format`, `price` and `isbn`. Its buy button is greyed out until the
+entry with `format`, `price` and `isbn`. A Kindle ebook has no ISBN: give it
+`kindle = true` instead, which shows "Kindle edition" and keeps its link on amazon.com
+in the stores listed in `noKindle` in the store script (they sell no Kindle books). Its buy button is greyed out until the
 edition gets a `buy_url`; remove `buy_note` ("To be released soon.") at the same time.
 A `buy_url` is an amazon.com link (`https://www.amazon.com/dp/<code>`). A script in
 `book.html` swaps in the visitor's own Amazon store (amazon.nl, amazon.de, …), chosen
