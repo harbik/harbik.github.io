@@ -38,6 +38,7 @@ templates/            # Tera HTML templates
 sass/style.scss       # All styles, compiled to /style.css
 static/               # Copied verbatim to the site root
   CNAME               # Custom domain for GitHub Pages
+  herman/buy/         # Short link to the Stripe checkout (see "Short Links")
   img/books/          # Book covers, 800 px wide JPEG
   img/authors/        # Author photos, 600 px wide JPEG
   data/, img/         # Published assets — keep their paths stable, other sites link to them
@@ -77,6 +78,23 @@ is shown above the quote. `bulk_note` (Markdown) is shown below the buy buttons.
 **Do not rename `content/herman.md`.** Its URL, `harbik.com/herman`, is printed on
 the book jacket. The `aliases` entry keeps the earlier URL, `harbik.com/herman-schaap`,
 working as a redirect.
+
+## Short Links
+
+A short link is a page that sends the visitor on to an address elsewhere. GitHub
+Pages cannot redirect on the server, so each one is a small HTML file under
+`static/`, copied to the site as it is: it redirects with a `meta refresh` and a
+line of script, and shows a plain link for a browser that does neither. It is marked
+`noindex` and, being a static file, stays out of the sitemap.
+
+| Short link | File | Goes to |
+|---|---|---|
+| `harbik.com/herman/buy` | `static/herman/buy/index.html` | Stripe checkout for the hardcover, used at book signings |
+
+To change where one goes, replace the URL in the two lines marked "destination" in
+its file. **Do not move or rename a short link:** it may be printed or in a QR code.
+A QR code should hold the full form, `https://www.harbik.com/herman/buy/`, which
+skips the two hops from `harbik.com` and from the missing closing slash.
 
 ## Adding Pages
 
