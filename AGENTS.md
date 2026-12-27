@@ -27,6 +27,7 @@ light and dark mode, and a "NAME ◆ NAME" wordmark.
 content/              # Markdown source
   _index.md           # Homepage: intro text, link groups and book groups (front matter)
   herman.md           # Book page for "When the Planes Brought Food"
+  17eyes.md           # Book page for "Seventeen Eyes"
 templates/            # Tera HTML templates
   base.html           # Shared head, logo header and footer
   index.html          # Homepage
@@ -74,6 +75,11 @@ edition's `buy_url`, check that it is listed in all those stores too: new listin
 can reach the other stores a few days after amazon.com.
 An optional author photo (`author_photo`, `author_photo_alt`, `author_photo_credit`)
 is shown above the quote. `bulk_note` (Markdown) is shown below the buy buttons.
+
+The text and facts on `content/17eyes.md` come from the book project
+(local project: `../the-measure-of-color`): the description from
+`cover/KDP_DESCRIPTION.md`, ISBNs and list prices from `cover/barcodes/README.md`.
+Its cover, `img/books/17eyes.jpg`, is made from `cover/v9-seventeen-yellows/17eyes.png`.
 
 **Do not rename `content/herman.md`.** Its URL, `harbik.com/herman`, is printed on
 the book jacket. The `aliases` entry keeps the earlier URL, `harbik.com/herman-schaap`,
