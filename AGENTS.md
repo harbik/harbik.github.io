@@ -81,6 +81,9 @@ The text and facts on `content/17eyes.md` come from the book project
 `cover/KDP_DESCRIPTION.md`, ISBNs and list prices from `cover/barcodes/README.md`.
 Its cover, `img/books/17eyes.jpg`, is made from `cover/v9-seventeen-yellows/17eyes.png`.
 
+**Do not rename `content/17eyes.md`.** Its URL, `harbik.com/17eyes`, is in the QR code
+and the text on the back cover.
+
 **Do not rename `content/herman.md`.** Its URL, `harbik.com/herman`, is printed on
 the book jacket. The `aliases` entry keeps the earlier URL, `harbik.com/herman-schaap`,
 working as a redirect.
