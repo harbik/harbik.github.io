@@ -25,7 +25,8 @@
 {% endmacro book_teaser %}
 
 {% macro copyright() %}
-    {# The year is set at build time; the script keeps it current between builds. #}
-    &copy;<span id="year">{{ now() | date(format="%Y") }}</span> Harbers Bik LLC. All rights reserved.
-    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    {# The year is set at build time; the script keeps it current between builds. Never earlier than 2027. #}
+    {% set year = now() | date(format="%Y") | int %}
+    &copy;<span id="year">{% if year < 2027 %}2027{% else %}{{ year }}{% endif %}</span> Harbers Bik LLC. All rights reserved.
+    <script>document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());</script>
 {% endmacro copyright %}
